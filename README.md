@@ -44,11 +44,12 @@ Because it uses plain **ES modules**, **Supabase**, and a **single Vercel server
 
 ### Mobile
 
-<p align="center"> <img src="docs/screenshots/mobile-today.svg" alt="Today view on mobile" width="30%"> <img src="docs/screenshots/mobile-runs.svg" alt="Runs view on mobile" width="30%"> <img src="docs/screenshots/mobile-races.svg" alt="Races view on mobile" width="30%"> </p>
+<p align="center"> <img src="docs/screenshots/mobile1.jpeg" alt="Today view on mobile" width="30%"> <img src="docs/screenshots/mobile2.jpeg" alt="Runs view on mobile" width="30%"> <img src="docs/screenshots/mobile3.jpeg" alt="Races view on mobile" width="30%"> </p>
 
 ### Desktop
 
-<p align="center"> <img src="docs/screenshots/desktop-today.svg" alt="Today view on desktop" width="48%"> <img src="docs/screenshots/desktop-compare.svg" alt="Compare view on desktop" width="48%"> </p>
+<p align="center"> <img src="docs/screenshots/desktop1.png" alt="Today view on desktop" width="48%"> <img src="docs/screenshots/desktop2.png" alt="Compare view on desktop" width="48%"> 
+<img src="docs/screenshots/desktop3.png" alt="Today view on desktop" width="48%"> <img src="docs/screenshots/desktop4.png" alt="Compare view on desktop" width="48%"></p>
 
 ---
 
