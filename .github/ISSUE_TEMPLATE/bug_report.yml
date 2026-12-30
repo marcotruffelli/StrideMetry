@@ -1,0 +1,58 @@
+name: Bug report
+description: Report something broken or behaving unexpectedly
+title: "[Bug]: "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting. Please remove any tokens, keys, personal health data, FIT/ZIP files, or PII before submitting."
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear summary of the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: locale
+    attributes:
+      label: App language
+      options:
+        - English (en)
+        - Italian (it)
+        - Other / unsure
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Browser, OS, PWA/web, Vercel/local
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console / network errors (sanitized)
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: No secrets, API keys, exports, FIT files, or personal data included
+          required: true
