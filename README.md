@@ -8,10 +8,11 @@
 
 *Sync runs and daily health metrics from Garmin Connect, isolate work laps from warm-up and recovery, and track real physiological progress — no build step required.*
 
-<p> <a href="#-key-features">Features</a> • <a href="#-screenshots">Screenshots</a> • <a href="#-tech-stack">Tech Stack</a> • <a href="#-quickstart-self-hosting">Quickstart</a> • <a href="#-security--privacy">Security</a> • <a href="#-contributing">Contributing</a> • <a href="#-license">License</a> </p>
+<p> <a href="#-screenshots">Screenshots</a> • <a href="#-key-features">Features</a> • <a href="#-tech-stack">Tech Stack</a> • <a href="#-quickstart-self-hosting">Quickstart</a> • <a href="#-security--privacy">Security</a> • <a href="#-roadmap">Roadmap</a> • <a href="#-contributing">Contributing</a> • <a href="#-license">License</a> </p>
 
 </div>
 
+---
 
 ## Overview
 
@@ -21,7 +22,7 @@ Because it uses plain **ES modules**, **Supabase**, and a **single Vercel server
 
 ---
 
-# Why StrideMetry?
+## Why StrideMetry?
 
 I initially built this app purely for personal use. I wanted a dedicated tool to analyze my runs in detail using the metrics I actually cared about — something Garmin Connect didn't fully offer. Now I can break down every single lap, both individually and over the long term.
 
@@ -29,14 +30,15 @@ As soon as the official Garmin API was released, I started coding right away. Al
 
 ---
 
+## 📸 Screenshots
+
 ### Mobile
 
 <p align="center"> <img src="docs/screenshots/mobile1.jpeg" alt="Today view on mobile" width="30%"> <img src="docs/screenshots/mobile2.jpeg" alt="Runs view on mobile" width="30%"> <img src="docs/screenshots/mobile3.jpeg" alt="Races view on mobile" width="30%"> </p>
 
 ### Desktop
 
-<p align="center"> <img src="docs/screenshots/desktop1.png" alt="Today view on desktop" width="48%"> <img src="docs/screenshots/desktop2.png" alt="Compare view on desktop" width="48%"> 
-<img src="docs/screenshots/desktop3.png" alt="Today view on desktop" width="48%"> <img src="docs/screenshots/desktop4.png" alt="Compare view on desktop" width="48%"></p>
+<p align="center"> <img src="docs/screenshots/desktop1.png" alt="Today view on desktop" width="48%"> <img src="docs/screenshots/desktop2.png" alt="Compare view on desktop" width="48%"> <br> <img src="docs/screenshots/desktop3.png" alt="Run analysis view on desktop" width="48%"> <img src="docs/screenshots/desktop4.png" alt="Progress view on desktop" width="48%"> </p>
 
 ---
 
@@ -76,12 +78,13 @@ Third-party libraries are loaded via `esm.sh` and centralized in `js/core/vendor
 * A [Vercel](https://vercel.com) account
 * A **Garmin Connect Personal API Key**
 * Node.js 22+ *(optional, only for local dev checks)*
-> **NOTE**: I used these software programs because they offer a free plan that is more than sufficient for one person's data—even for a lifetime. You are, however, free to use whichever software you prefer.
+
+> **NOTE:** I used these services because they offer a free plan that is more than sufficient for one person's data — even for a lifetime. You are, however, free to use whichever services you prefer.
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/StrideMetry.git
+git clone https://github.com/marcotruffelli/StrideMetry.git
 cd StrideMetry
 ```
 
@@ -166,15 +169,13 @@ To add a new language, see [Adding a language](CONTRIBUTING.md#-adding-a-languag
 
 ## 🗺️ Roadmap
 
-## Roadmap
-
-- [ ] **UI/UX refresh** — Redesign the interface with a cleaner layout, improved mobile experience, and more engaging data visualizations.
-- [ ] **Deeper run analytics** — Expand per-lap and long-term performance metrics to provide even more actionable training insights.
-- [ ] **Multi-language support** — Extend localization beyond English and Italian to make the app accessible to more runners.
-- [ ] **Smart training load & shoe tracking** — Add automated mileage tracking for running shoes and weekly/monthly training load trends.
-- [ ] **Race & goal planner** — Build target race tracking with custom pace strategies and readiness countdowns.
-- [ ] **Integrated LLM coach** — Add an AI assistant to summarize runs, spot patterns, and suggest training adjustments using your data.
-- [ ] **Strength training integration** — Merge my private gym-tracking app into StrideMetry to track volume, RIR, and workload per muscle group alongside running.
+* \[ \] **UI/UX refresh** — Redesign the interface with a cleaner layout, improved mobile experience, and more engaging data visualizations.
+* \[ \] **Deeper run analytics** — Expand per-lap and long-term performance metrics to provide even more actionable training insights.
+* \[ \] **Multi-language support** — Extend localization beyond English and Italian to make the app accessible to more runners.
+* \[ \] **Smart training load & shoe tracking** — Add automated mileage tracking for running shoes and weekly/monthly training load trends.
+* \[ \] **Race & goal planner** — Build target race tracking with custom pace strategies and readiness countdowns.
+* \[ \] **Integrated LLM coach** — Add an AI assistant to summarize runs, spot patterns, and suggest training adjustments using your data.
+* \[ \] **Strength training integration** — Merge my private gym-tracking app into StrideMetry to track volume, RIR, and workload per muscle group alongside running.
 
 ---
 
