@@ -10,8 +10,6 @@
 
 <p> <a href="#-key-features">Features</a> • <a href="#-screenshots">Screenshots</a> • <a href="#-tech-stack">Tech Stack</a> • <a href="#-quickstart-self-hosting">Quickstart</a> • <a href="#-security--privacy">Security</a> • <a href="#-contributing">Contributing</a> • <a href="#-license">License</a> </p>
 
-<p> <img src="https://img.shields.io/badge/PWA-Installable-blue" alt="PWA"> <img src="https://img.shields.io/badge/Build-No%20build%20step-brightgreen" alt="No build step"> <img src="https://img.shields.io/badge/Languages-EN%20%7C%20IT-orange" alt="Languages"> <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"> </p>
-
 </div>
 
 ---
@@ -24,24 +22,6 @@ Because it uses plain **ES modules**, **Supabase**, and a **single Vercel server
 
 ---
 
-## ✨ Key Features
-
-* **Today Dashboard** — At-a-glance recovery estimate, weekly volume, training load, and current form.
-* **Run Analysis** — Net pace (excluding warm-up/recovery), efficiency factor (EF), cardiac drift, HR recovery, and long-term pace/HR trends.
-* **Interactive Run Review** — Assign lap roles, inspect FIT charts on demand, review kilometre splits, and analyze time in heart-rate zones.
-* **Calendar & Streaks** — Monthly training grid, yearly volume totals, and consistency streaks.
-* **Races & Predictions** — Race history, personal records (PRs), performance predictions, and training-block comparisons.
-* **Compare View** — Compare two time periods side by side, or compare multiple runs of the same category lap by lap.
-* **Installable PWA** — Add it to your mobile home screen directly from the browser for an app-like experience.
-* **Multi-language (EN / IT)** — Automatically adapts to your browser language (English fallback).
-* **Privacy Controls** — Light, dark, and auto themes; one-click JSON export; full account deletion (`delete_me()`).
-
----
-
-## 📸 Screenshots
-
-> *Placeholder screenshots — replace files in `docs/screenshots/` with real images using non-personal data.*
-
 ### Mobile
 
 <p align="center"> <img src="docs/screenshots/mobile1.jpeg" alt="Today view on mobile" width="30%"> <img src="docs/screenshots/mobile2.jpeg" alt="Runs view on mobile" width="30%"> <img src="docs/screenshots/mobile3.jpeg" alt="Races view on mobile" width="30%"> </p>
@@ -50,6 +30,20 @@ Because it uses plain **ES modules**, **Supabase**, and a **single Vercel server
 
 <p align="center"> <img src="docs/screenshots/desktop1.png" alt="Today view on desktop" width="48%"> <img src="docs/screenshots/desktop2.png" alt="Compare view on desktop" width="48%"> 
 <img src="docs/screenshots/desktop3.png" alt="Today view on desktop" width="48%"> <img src="docs/screenshots/desktop4.png" alt="Compare view on desktop" width="48%"></p>
+
+---
+
+## ✨ Key Features
+
+* **Today Dashboard** — At-a-glance recovery estimate, weekly volume, training load, and current form.
+* **Run Analysis** — Net pace (excluding warm-up/recovery), efficiency factor (EF), VO2max, cardiac drift, HR recovery, and long-term pace/HR trends.
+* **Interactive Run Review** — Assign lap roles, inspect FIT charts on demand, review kilometre splits, and analyze time in heart-rate zones.
+* **Calendar & Streaks** — Monthly training grid, yearly volume totals, and consistency streaks.
+* **Races & Predictions** — Race history, personal records (PRs), performance predictions, and training-block comparisons.
+* **Compare View** — Compare two time periods side by side, or compare multiple runs of the same category lap by lap.
+* **Installable PWA** — Add it to your mobile home screen directly from the browser for an app-like experience.
+* **Multi-language (EN / IT)** — Automatically adapts to your browser language (English fallback).
+* **Privacy Controls** — Light, dark, and auto themes; one-click JSON export; full account deletion (`delete_me()`).
 
 ---
 
@@ -75,6 +69,7 @@ Third-party libraries are loaded via `esm.sh` and centralized in `js/core/vendor
 * A [Vercel](https://vercel.com) account
 * A **Garmin Connect Personal API Key**
 * Node.js 22+ *(optional, only for local dev checks)*
+> **NOTE**: I used these software programs because they offer a free plan that is more than sufficient for one person's data—even for a lifetime. You are, however, free to use whichever software you prefer.
 
 ### 1. Clone the repository
 
