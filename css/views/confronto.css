@@ -1,0 +1,9 @@
+.wide-table {
+  overflow-x: auto;
+}
+
+.wide-table td,
+.wide-table th {
+  white-space: nowrap;
+  padding-right: 14px;
+}

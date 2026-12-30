@@ -1,0 +1,75 @@
+.split {
+  display: flex;
+  height: 12px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--blue);
+}
+
+.split i {
+  background: var(--acc);
+}
+
+.laps {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 110px;
+  margin-bottom: 6px;
+}
+
+.laps i {
+  flex-basis: 0;
+  min-width: 2px;
+  border-radius: 3px 3px 0 0;
+  background: var(--line);
+}
+
+.laps .work {
+  background: var(--acc);
+}
+
+.laps .rest {
+  background: var(--blue);
+}
+
+td select {
+  padding: 5px;
+}
+
+.lap-excluded {
+  opacity: 0.4;
+}
+
+.chartbox {
+  height: 280px;
+  margin-bottom: 14px;
+}
+
+.split-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.split-row span {
+  width: 24px;
+}
+
+.split-row i {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--acc);
+}
+
+.split-row b {
+  margin-left: auto;
+}
+
+@media (min-width: 900px) {
+  .chartbox {
+    height: 420px;
+  }
+}

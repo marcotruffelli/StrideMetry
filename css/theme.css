@@ -1,0 +1,61 @@
+:root {
+  --bg: #f2f5f9;
+  --card: #ffffff;
+  --ink: #05080d;
+  --mut: #56657a;
+  --line: #dce3ec;
+  --acc: #12a8f0;
+  --blue: #1565c0;
+  --ok: #08875a;
+  --warn: #a86500;
+  --bad: #c4262e;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #000000;
+  --card: #0e141d;
+  --ink: #ffffff;
+  --mut: #93a4ba;
+  --line: #1f2a39;
+  --ok: #35d399;
+  --warn: #f5b342;
+  --bad: #ff6b72;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --bg: #000000;
+    --card: #0e141d;
+    --ink: #ffffff;
+    --mut: #93a4ba;
+    --line: #1f2a39;
+    --ok: #35d399;
+    --warn: #f5b342;
+    --bad: #ff6b72;
+    color-scheme: dark;
+  }
+}
+
+:root,
+:root[data-theme] {
+  --scene: linear-gradient(180deg, #5db7ee 0%, #cbeafb 52%, #3e8fcb 53%, #0f5288 100%);
+  --glass: #ffffffb8;
+}
+
+:root[data-theme='dark'] {
+  --scene:
+    radial-gradient(circle at 72% 50%, #9fe3ff 0, #2e9be055 9%, transparent 30%),
+    linear-gradient(180deg, #030a1f 0%, #10427a 40%, #3e9bd6 52%, #0a3157 53%, #01060f 100%);
+  --glass: #06101e99;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --scene:
+      radial-gradient(circle at 72% 50%, #9fe3ff 0, #2e9be055 9%, transparent 30%),
+      linear-gradient(180deg, #030a1f 0%, #10427a 40%, #3e9bd6 52%, #0a3157 53%, #01060f 100%);
+    --glass: #06101e99;
+  }
+}

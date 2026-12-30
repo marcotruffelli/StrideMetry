@@ -1,0 +1,51 @@
+.bento .ring {
+  flex: none;
+  width: 170px;
+  height: 170px;
+  margin: 4px auto 10px;
+}
+
+.bento .ring circle {
+  stroke: #8fa3bf40;
+}
+
+.bento .ring circle.v {
+  stroke: var(--acc);
+}
+
+.bento .ring span {
+  color: var(--mut);
+}
+
+.bento .ring b {
+  padding-top: 52px;
+  font-size: 50px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 0 0 8px;
+}
+
+dt,
+dd {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid #8fa3bf40;
+}
+
+dd {
+  font-weight: 700;
+}
+
+/* Le durate in ore e minuti restano su una riga */
+.bento .big {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .bento .big {
+    font-size: 32px;
+  }
+}

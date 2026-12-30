@@ -1,0 +1,174 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.45 Archivo,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 4px 0 14px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+.hint,
+small {
+  color: var(--mut);
+  font-size: 13px;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+button.b {
+  font:
+    600 14px Archivo,
+    system-ui,
+    sans-serif;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--acc);
+  background: var(--acc);
+  color: #00121f;
+  cursor: pointer;
+}
+
+button.b.g {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  color: var(--mut);
+  font-size: 12px;
+}
+
+.up {
+  color: var(--ok);
+}
+
+.mid {
+  color: var(--warn);
+}
+
+.hot {
+  color: var(--bad);
+}
+
+canvas {
+  max-height: 280px;
+}
+
+@media (min-width: 900px) {
+  body {
+    padding: 0 0 0 190px;
+  }
+}
+
+body {
+  min-height: 100vh;
+}
+
+h3 {
+  margin: 14px 0 0;
+}
+
+@media (min-width: 900px) {
+  body {
+    font-size: 18px;
+    padding-left: 120px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .hint,
+  small {
+    font-size: 15px;
+  }
+
+  th,
+  td,
+  button.b {
+    font-size: 17px;
+  }
+
+  canvas {
+    max-height: 380px;
+  }
+}
+
+body,
+:root[data-theme] body {
+  background: none;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.1;
+  text-shadow: 0 1px 12px var(--card);
+}
+
+@media (min-width: 900px) {
+  h1 {
+    font-size: 52px;
+  }
+}

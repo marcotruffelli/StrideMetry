@@ -1,0 +1,8 @@
+.env
+.env.*
+.vercel
+node_modules/
+*-export.json
+*.fit
+*.zip
+.DS_Store
