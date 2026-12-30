@@ -21,6 +21,7 @@ Because it uses plain **ES modules**, **Supabase**, and a **single Vercel server
 
 I initially built this app purely for personal use. I wanted a dedicated tool to analyze my runs in detail using the metrics I actually cared about — something Garmin Connect didn't fully offer. Now I can break down every single lap, both individually and over the long term.
 As soon as the official Garmin API was released, I started coding right away. Along the way, I also integrated a more insightful analysis of daily health and recovery metrics compared to the standard Garmin view. My hope is that this project will help me become not only a better runner, but a better developer as well.
+
 ---
 
 ### Mobile
