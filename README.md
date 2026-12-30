@@ -19,6 +19,8 @@
 
 Because it uses plain **ES modules**, **Supabase**, and a **single Vercel serverless function**, there is no bundler, no framework lock-in, and no complex CI pipeline.
 
+I initially built this app purely for personal use. I wanted a dedicated tool to analyze my runs in detail using the metrics I actually cared about — something Garmin Connect didn't fully offer. Now I can break down every single lap, both individually and over the long term.
+As soon as the official Garmin API was released, I started coding right away. Along the way, I also integrated a more insightful analysis of daily health and recovery metrics compared to the standard Garmin view. My hope is that this project will help me become not only a better runner, but a better developer as well.
 ---
 
 ### Mobile
@@ -158,8 +160,15 @@ To add a new language, see [Adding a language](CONTRIBUTING.md#-adding-a-languag
 
 ## 🗺️ Roadmap
 
-* Integration with a companion **gym & strength training app** (in exploration)
-* Additional languages via community contributions
+## Roadmap
+
+- [ ] **UI/UX refresh** — Redesign the interface with a cleaner layout, improved mobile experience, and more engaging data visualizations.
+- [ ] **Deeper run analytics** — Expand per-lap and long-term performance metrics to provide even more actionable training insights.
+- [ ] **Multi-language support** — Extend localization beyond English and Italian to make the app accessible to more runners.
+- [ ] **Smart training load & shoe tracking** — Add automated mileage tracking for running shoes and weekly/monthly training load trends.
+- [ ] **Race & goal planner** — Build target race tracking with custom pace strategies and readiness countdowns.
+- [ ] **Integrated LLM coach** — Add an AI assistant to summarize runs, spot patterns, and suggest training adjustments using your data.
+- [ ] **Strength training integration** — Merge my private gym-tracking app into StrideMetry to track volume, RIR, and workload per muscle group alongside running.
 
 ---
 
