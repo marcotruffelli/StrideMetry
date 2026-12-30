@@ -1,122 +1,105 @@
 <div align="center">
 
-<img src="icon.png" alt="StrideMetry logo" width="96">
+<img src="icon.png" alt="StrideMetry logo" width="110">
 
 # StrideMetry
 
-**Running trend analysis for people who train with a Garmin watch.**
+**Running trend analysis for athletes who train with a Garmin watch.**
 
-[Features](#-features) · [Screenshots](#-screenshots) · [Quickstart](#-quickstart) · [Languages](#-translations) · [Contributing](CONTRIBUTING.md)
+*Sync runs and daily health metrics from Garmin Connect, isolate work laps from warm-up and recovery, and track real physiological progress — no build step required.*
+
+<p> <a href="#-key-features">Features</a> • <a href="#-screenshots">Screenshots</a> • <a href="#-tech-stack">Tech Stack</a> • <a href="#-quickstart-self-hosting">Quickstart</a> • <a href="#-security--privacy">Security</a> • <a href="#-contributing">Contributing</a> • <a href="#-license">License</a> </p>
+
+<p> <img src="https://img.shields.io/badge/PWA-Installable-blue" alt="PWA"> <img src="https://img.shields.io/badge/Build-No%20build%20step-brightgreen" alt="No build step"> <img src="https://img.shields.io/badge/Languages-EN%20%7C%20IT-orange" alt="Languages"> <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"> </p>
 
 </div>
 
 ---
 
-## 🚀 Overview
+## Overview
 
-StrideMetry syncs your runs and daily health metrics from Garmin Connect, separates work laps from warm-up and recovery, and shows how you are really progressing. It is an installable web app (PWA) with no build step: plain ES modules, Supabase and a single serverless function.
+**StrideMetry** is a lightweight, self-hostable Progressive Web App (PWA) built for runners who want deeper insights than standard activity summaries. It connects to Garmin Connect via a read-only serverless proxy, separates structured workout laps from warm-ups and recoveries, and visualizes long-term trends in pace, heart rate, efficiency, and recovery.
 
-## ✨ Features
+Because it uses plain **ES modules**, **Supabase**, and a **single Vercel serverless function**, there is no bundler, no framework lock-in, and no complex CI pipeline.
 
-- **Today**: recovery estimate, weekly volume, training load and form
-- **Runs**: net pace, efficiency factor, cardiac drift, HR recovery and pace/HR trends
-- **Calendar**: monthly view, yearly volume and streaks
-- **Races**: history, personal records, predictions and training block comparison
-- **Compare**: two periods, or several runs of the same category lap by lap
-- **Run review**: lap roles, FIT chart, kilometre splits and time in zones
-- **English and Italian**, selected from the browser language
-- Light, dark and automatic themes; JSON export; account deletion
+---
+
+## ✨ Key Features
+
+* **Today Dashboard** — At-a-glance recovery estimate, weekly volume, training load, and current form.
+* **Run Analysis** — Net pace (excluding warm-up/recovery), efficiency factor (EF), cardiac drift, HR recovery, and long-term pace/HR trends.
+* **Interactive Run Review** — Assign lap roles, inspect FIT charts on demand, review kilometre splits, and analyze time in heart-rate zones.
+* **Calendar & Streaks** — Monthly training grid, yearly volume totals, and consistency streaks.
+* **Races & Predictions** — Race history, personal records (PRs), performance predictions, and training-block comparisons.
+* **Compare View** — Compare two time periods side by side, or compare multiple runs of the same category lap by lap.
+* **Installable PWA** — Add it to your mobile home screen directly from the browser for an app-like experience.
+* **Multi-language (EN / IT)** — Automatically adapts to your browser language (English fallback).
+* **Privacy Controls** — Light, dark, and auto themes; one-click JSON export; full account deletion (`delete_me()`).
+
+---
 
 ## 📸 Screenshots
 
+> *Placeholder screenshots — replace files in `docs/screenshots/` with real images using non-personal data.*
+
 ### Mobile
 
-<p align="center">
-  <img src="docs/screenshots/mobile-today.svg" alt="Today view on mobile" width="30%">
-  <img src="docs/screenshots/mobile-runs.svg" alt="Runs view on mobile" width="30%">
-  <img src="docs/screenshots/mobile-races.svg" alt="Races view on mobile" width="30%">
-</p>
+<p align="center"> <img src="docs/screenshots/mobile-today.svg" alt="Today view on mobile" width="30%"> <img src="docs/screenshots/mobile-runs.svg" alt="Runs view on mobile" width="30%"> <img src="docs/screenshots/mobile-races.svg" alt="Races view on mobile" width="30%"> </p>
 
 ### Desktop
 
-<p align="center">
-  <img src="docs/screenshots/desktop-today.svg" alt="Today view on desktop" width="48%">
-  <img src="docs/screenshots/desktop-compare.svg" alt="Compare view on desktop" width="48%">
-</p>
+<p align="center"> <img src="docs/screenshots/desktop-today.svg" alt="Today view on desktop" width="48%"> <img src="docs/screenshots/desktop-compare.svg" alt="Compare view on desktop" width="48%"> </p>
 
-## 🧱 Tech stack
+---
 
-| Layer         | Technology                                                           |
-| ------------- | -------------------------------------------------------------------- |
-| Frontend      | HTML, CSS, JavaScript (ES modules), Chart.js                         |
-| Data and auth | Supabase (Postgres, Auth, Row Level Security, Vault)                 |
-| Backend       | Vercel serverless function (`api/garmin.js`), read-only Garmin proxy |
-| Files         | Garmin FIT SDK, JSZip                                                |
+## 🧱 Tech Stack
 
-Third-party libraries are loaded from esm.sh and declared in `js/core/vendor.js`.
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | HTML5, CSS3, Vanilla JS (ES Modules), Chart.js |
+| **Database & Auth** | Supabase (PostgreSQL, Auth, Row Level Security, Vault) |
+| **Backend Proxy** | Vercel Serverless Function (`api/garmin.js`) — read-only Garmin proxy |
+| **File Parsing** | Garmin FIT SDK, JSZip |
+| **Hosting & PWA** | Vercel + Service Worker (`sw.js`) |
 
-## ⚡ Quickstart
+Third-party libraries are loaded via `esm.sh` and centralized in `js/core/vendor.js`.
+
+---
+
+## ⚡ Quickstart (Self-Hosting)
 
 ### Prerequisites
 
-- A [Supabase](https://supabase.com) project
-- A [Vercel](https://vercel.com) account
-- A Garmin Connect Personal API token
-- Node.js 22+ (only for local development tools)
+* A [Supabase](https://supabase.com) project
+* A [Vercel](https://vercel.com) account
+* A **Garmin Connect Personal API Key**
+* Node.js 22+ *(optional, only for local dev checks)*
 
-### 1. Clone
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-user>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/<your-username>/StrideMetry.git
+cd StrideMetry
 ```
 
-### 2. Set up the database
+### 2. Set up the Supabase database
 
-Create these tables in the `public` schema:
+1. Open your Supabase project's **SQL Editor**.
+2. Run the schema located in **`supabase/schema.sql`** to create all required tables (`categories`, `activities`, `activity_laps`, `daily_metrics`, `races`, `user_garmin_connections`), unique constraints, **Row Level Security (RLS)** policies, and RPC functions (`save_garmin`, `get_garmin_key`, `delete_me`).
+3. Create a secret named `enc_key` in **Supabase Vault** (used by `save_garmin` to encrypt user Garmin credentials).
 
-| Table                     | Columns                                                                                                                                                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `categories`              | `id`, `user_id`, `name`, `color_hex`, `parent_id`, `sort_order`                                                                                                                                                    |
-| `activities`              | `id`, `user_id`, `garmin_activity_id`, `date`, `start_time`, `title`, `sub_sport`, `total_distance_m`, `total_time_s`, `clean_metrics` (jsonb), `category_id`, `subtype_tag`, `notes`, `review_status`, `off_prep` |
-| `activity_laps`           | `id`, `activity_id`, `user_id`, `lap_index`, `distance_m`, `duration_s`, `avg_pace_sec_km`, `avg_hr`, `max_hr`, `avg_cadence_spm`, `ascent_m`, `trigger`, `original_intensity`, `user_role`                        |
-| `daily_metrics`           | `user_id`, `date`, `vo2_max`, `hrv_ms`, `sleep_h`, `sleep_score`, `resting_hr`, `daily_max_hr`, `daily_min_hr`, `stress_avg`, `calories`, `intensity_min`                                                          |
-| `races`                   | `id`, `user_id` (default `auth.uid()`), `name`, `date`, `prep_start`, `distance_m`, `goal_time_s`, `gun_time_s`, `result_time_s`, `position`, `finishers`, `splits` (jsonb)                                        |
-| `user_garmin_connections` | `user_id`, `connection_mode`, `encrypted_credentials`, `status`, `last_sync_at`                                                                                                                                    |
+> **Security check:** Ensure `get_garmin_key` is executable **only** by `service_role` (never grant `execute` to `anon` or `authenticated`).
 
-Required unique constraints: `activities (user_id, garmin_activity_id)`, `daily_metrics (user_id, date)`, `user_garmin_connections (user_id)`.
+### 3. Configure Environment Variables
 
-Enable Row Level Security on **every** table, with a policy limited to the owner:
+Update `js/config.js` with your Supabase Project URL and **publishable** (`anon`) key. Both are safe to expose in the browser because all tables are protected by RLS.
 
-```sql
-alter table public.activities enable row level security;
+Add these variables in **Vercel → Project Settings → Environment Variables**:
 
-create policy owner on public.activities
-  for all
-  using (user_id = auth.uid())
-  with check (user_id = auth.uid());
-```
-
-Database functions:
-
-| Function                    | Purpose                                                                      | Who may execute     |
-| --------------------------- | ---------------------------------------------------------------------------- | ------------------- |
-| `save_garmin(mode, secret)` | Encrypts and stores the caller's Garmin key using the Vault secret `enc_key` | `authenticated`     |
-| `get_garmin_key(uid)`       | Returns the decrypted key to the proxy                                       | `service_role` only |
-| `delete_me()`               | Deletes the caller's account                                                 | `authenticated`     |
-
-> **Security:** never grant `get_garmin_key` to `anon` or `authenticated`.
-
-### 3. Configure
-
-Set your project URL and **publishable** key in `js/config.js`. Both are meant to be public; data is protected by Row Level Security.
-
-Add these environment variables in Vercel:
-
-| Variable                    | Value                                             |
-| --------------------------- | ------------------------------------------------- |
-| `SUPABASE_URL`              | Your project URL                                  |
-| `SUPABASE_SERVICE_ROLE_KEY` | The secret service role key. **Never commit it.** |
+| Variable | Description |
+| :--- | :--- |
+| `SUPABASE_URL` | Your Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret service role key (**never commit this**) |
 
 ### 4. Run locally
 
@@ -124,43 +107,83 @@ Add these environment variables in Vercel:
 npx vercel dev
 ```
 
-A plain static server also works for the interface, but Garmin sync needs the `/api` function.
+*(A plain static server works for the UI, but Garmin syncing requires the `/api/garmin` serverless function.)*
 
-### 5. Deploy
+### 5. Deploy to Vercel
 
-Import the repository in Vercel (no framework, no build command). Then in Supabase set **Authentication → URL Configuration → Site URL**, create your user, and disable public sign-ups if the instance is private.
+1. Import the repository into Vercel (**Framework Preset**: *Other*, no build command).
+2. In Supabase, go to **Authentication → URL Configuration** and set your Vercel **Site URL**.
+3. Create your user account manually in Supabase Auth, then disable **Allow new users to sign up** if your instance is private.
 
-### 6. First sync
+### 6. First Sync
 
-Open **Settings**, paste your Garmin Personal API token, create the default categories and press **Full history**.
+Open the app, go to **Settings**, paste your Garmin Personal API Key (stored encrypted via `save_garmin` with mode `personal_api_key`), create the default categories, and click **Full history**.
 
-## 🗂️ Project structure
+---
+
+## 🗂️ Project Structure
 
 ```text
-├── api/garmin.js        Serverless Garmin proxy
-├── css/                 Theme, base, layout, components, per-view styles
+├── api/garmin.js         Read-only serverless Garmin proxy
+├── css/                  Theme, layout, components, and per-view styles
+├── docs/screenshots/     Mobile and desktop previews
 ├── js/
-│   ├── core/            State, router, Supabase client, vendor imports
-│   ├── data/            Loading and filtering
-│   ├── domain/          Lap classification, metrics, training rules
-│   ├── i18n/            Language detection and translations
-│   ├── services/        Garmin sync, FIT parsing, persistence
-│   ├── ui/ utils/       Shared components and helpers
-│   └── views/           One module or folder per menu entry
-├── scripts/             Development checks
+│   ├── core/             State, router, Supabase client, vendor imports
+│   ├── data/             Data loading and filtering
+│   ├── domain/           Lap classification, metrics, training rules
+│   ├── i18n/             Language detection and translations (en, it)
+│   ├── services/         Garmin sync, FIT parsing, persistence
+│   ├── ui/ & utils/      Shared UI components and helpers
+│   └── views/            One module/folder per app view
+├── scripts/              Development checks (e.g. i18n validation)
+├── supabase/schema.sql   Database schema, RLS policies, and RPC functions
 ├── index.html
-├── manifest.json
-└── sw.js                Service worker
+├── manifest.json         PWA manifest
+└── sw.js                 Service worker
 ```
+
+---
 
 ## 🌍 Translations
 
-Available in **English** and **Italian**. The app follows the browser language and falls back to English. To add one, see [Adding a language](CONTRIBUTING.md#-adding-a-language).
+StrideMetry supports **English** and **Italian** out of the box. The language is detected automatically from the browser, with English as the fallback.
 
-## 🔒 Privacy and security
+To add a new language, see [Adding a language](CONTRIBUTING.md#-adding-a-language).
 
-Each user can only read and write their own rows. Garmin keys are encrypted server side. FIT details are read on demand and never stored. Please report vulnerabilities privately to the maintainer, not in a public issue.
+---
+
+## 🔒 Security & Privacy
+
+* **Strict Data Isolation:** Row Level Security (RLS) is enabled on all 6 tables so users can only access rows where `user_id = auth.uid()`.
+* **Encrypted Credentials:** Garmin Personal API keys are never stored in plain text or in client code; they are encrypted server-side via Supabase Vault (`save_garmin`) and decrypted only by the backend proxy (`get_garmin_key`).
+* **On-Demand FIT Parsing:** Raw FIT details are read when reviewing a run and are not permanently stored.
+* **Vulnerability Reporting:** If you discover a security issue, please report it privately to the maintainer rather than opening a public issue.
+
+---
+
+## 🗺️ Roadmap
+
+* Integration with a companion **gym & strength training app** (in exploration)
+* Additional languages via community contributions
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request.
+
+* Keep pull requests focused and follow the existing no-build ES modules structure.
+* If you modify or add UI text, update translations and run `node scripts/check-i18n.mjs`.
+* If you use AI/LLM tools to assist with code or issues, please review and test all changes thoroughly before submitting.
+
+---
+
+## 📄 License
+
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.
+
+---
 
 ## ⚠️ Disclaimer
 
-StrideMetry is not affiliated with Garmin. Its estimates are not medical or coaching advice.
+StrideMetry is an independent open-source project and is **not affiliated with, endorsed by, or sponsored by Garmin**. Its training estimates and metrics are for informational purposes only and do not constitute medical or professional coaching advice.
