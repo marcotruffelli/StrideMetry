@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>StrideMetry, open source running analytics</title>
+    <meta
+      name="description"
+      content="StrideMetry turns your Garmin runs into clear trends. Open source and open to contributors."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">StrideMetry</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#contribute">Contribute</a>
+      </nav>
+      <a class="btn small" data-repo>GitHub</a>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="copy">
+          <h1>See your running get better.</h1>
+          <p>
+            StrideMetry turns your Garmin data into trends you can actually read. It’s free, open source and built to be
+            improved by athletes who code.
+          </p>
+          <div class="actions">
+            <a class="btn" data-repo>Contribute on GitHub</a>
+            <a class="btn ghost" href="#screens">See the app</a>
+          </div>
+        </div>
+        <div class="devices">
+          <img class="phone" src="img/mobile-health.jpeg" alt="VO2 max trend on a phone" />
+          <img class="phone" src="img/mobile-compare.jpeg" alt="Comparison of two runs on a phone" />
+        </div>
+        <svg class="trace" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            id="route"
+            d="M0 135L80 118 140 130 220 88 290 108 360 70 430 98 500 56 580 84 660 45 740 76 820 48 900 64 980 24 1060 50 1200 10"
+          />
+        </svg>
+      </section>
+      <div class="ticker" aria-hidden="true"><div></div></div>
+
+      <section id="features" class="wrap">
+        <h2>Everything after the finish line</h2>
+        <div class="pillars">
+          <article>
+            <div class="viz ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" />
+                <circle class="value" cx="60" cy="60" r="50" pathLength="100" />
+              </svg>
+            </div>
+            <h3>Know how you feel</h3>
+            <p>Sleep, heart rate variability and resting heart rate in one daily recovery score.</p>
+          </article>
+          <article>
+            <div class="viz bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h3>Train with balance</h3>
+            <p>Weekly volume, training load and the split between easy and hard running.</p>
+          </article>
+          <article>
+            <div class="viz line">
+              <svg viewBox="0 0 200 100" aria-hidden="true">
+                <path pathLength="1" d="M5 85L35 70 60 76 90 50 120 58 150 30 170 36 195 12" />
+              </svg>
+            </div>
+            <h3>Prove your progress</h3>
+            <p>Compare runs, periods and race preparations to see what really changed.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screens" class="wrap">
+        <h2>Take a look inside</h2>
+        <div class="tabs" role="tablist" aria-label="App screens">
+          <button type="button" role="tab" aria-selected="true" data-shot="today" data-url="stridemetry / today" class="on">
+            Today
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-shot="trends" data-url="stridemetry / trends">
+            Trends
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-shot="run" data-url="stridemetry / run-detail">
+            Run detail
+          </button>
+        </div>
+        <figure class="window">
+          <div class="window-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url" id="screen-url">stridemetry / today</span>
+          </div>
+          <img id="screen" src="img/today.png" alt="StrideMetry Today screen" />
+        </figure>
+      </section>
+
+
+      <section id="contribute" class="end">
+        <h2>Built by runners. Improved by you.</h2>
+        <p>Plain JavaScript, no build step. Fix a bug, polish a chart, translate a screen or suggest an idea.</p>
+        <ol>
+          <li><b>Fork</b>Copy the repository to your account.</li>
+          <li><b>Build</b>Make one change, big or small.</li>
+          <li><b>Share</b>Open a pull request.</li>
+        </ol>
+        <a class="btn" data-repo>Start contributing</a>
+      </section>
+    </main>
+    <footer>StrideMetry is an independent project, not affiliated with Garmin. It does not give medical advice.</footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>
