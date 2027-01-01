@@ -1,8 +1,8 @@
-// Caricamento dati da Supabase
+// Data import from Supabase
 import { S } from '../core/state.js';
 import { sb } from '../core/supabase.js';
 
-// Carica in parallelo categorie, attività, metriche giornaliere e stato connessione Garmin
+// Load categories, activities, daily metrics and Garmin connection status
 export async function load() {
   sb.from('user_garmin_connections')
     .select('last_sync_at')

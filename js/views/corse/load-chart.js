@@ -1,4 +1,4 @@
-// Grafico carico e ACWR
+// Load chart and ACWR
 import { t } from '../../i18n/index.js';
 import { ago, shortDate } from '../../utils/dates.js';
 

@@ -1,4 +1,4 @@
-// Filtri su corse e dati giornalieri
+// Filters on runs and dayly data
 import { S } from '../core/state.js';
 import { isoDay } from '../utils/dates.js';
 

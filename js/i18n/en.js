@@ -1,5 +1,4 @@
 // English is the source language: messages are the keys themselves.
-// `stored` translates the Italian values saved in the database.
 export default {
   messages: {},
   stored: {

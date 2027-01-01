@@ -1,4 +1,4 @@
-// Voce Opzioni
+// Options
 import { t, dbText } from '../i18n/index.js';
 import { S } from '../core/state.js';
 import { sb } from '../core/supabase.js';
@@ -9,11 +9,11 @@ import { applyTheme } from '../ui/theme.js';
 import { isoDay } from '../utils/dates.js';
 import { $, esc } from '../utils/dom.js';
 
-// Riga UI di una categoria nelle impostazioni con pulsante di eliminazione
+// Category row with elimination button
 const crow = (c, sub) =>
   `<div class="row" style="${sub ? 'margin-left:22px' : ''}"><span class="pill" style="border-color:${c.color_hex}">${esc(dbText(c.name))}</span><button class="b g" data-dc="${c.id}">${t('Delete')}</button></div>`;
 
-// Vista impostazioni: categorie, collegamento/sincronizzazione Garmin, export e eliminazione account
+// Settings view: categories, API Garmin, export and account delete
 export function settings() {
   $('#view').innerHTML = `<div class="grid">${
     !S.cats.length || !S.acts.length
@@ -109,7 +109,7 @@ export function settings() {
     };
   }
 
-  // Pulisce eventuali autofill contenenti email nei campi di input
+  // Cleans possible autofill of emails in input spaces
   setTimeout(() => {
     ['cn', 'dc', 'gu'].forEach((i) => {
       const e = $('#' + i);

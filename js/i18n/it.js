@@ -1,5 +1,4 @@
-// Italiano. Chiave: testo inglese usato nel codice.
-// I valori salvati nel database sono già in italiano.
+// Italia. Keys: english used in the code.
 export default {
   messages: {
     '% drift': '% deriva',
@@ -119,7 +118,7 @@ export default {
     'First 2 laps warm-up, last one cool-down': 'Primi 2 lap riscaldamento e ultimo defaticamento',
     Fitness: 'Fitness',
     'Full history': 'Storico completo',
-    'How to get your personal API key': 'Come ottenre la pua chiave API personale',
+    'How to get your personal API key': 'Come ottenere la tua chiave API personale',
     'When the key expires, just create a new one and enter it here.': 'Quando la chiave scade, creane una nuova e inseriscila qui.',
     'Garmin connection': 'Collegamento Garmin',
     'Garmin estimate of maximal aerobic capacity. A rise over time means fitness is improving. It changes slowly: look at weeks, not single days.':

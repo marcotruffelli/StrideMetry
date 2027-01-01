@@ -1,14 +1,14 @@
-// Proxy Vercel verso la Garmin Connect Personal API (sola lettura).
+// Vercel proxy to the Garmin Connect Personal API (read-only).
 const BASE = 'https://personal.connectapi.garmin.com';
 
-// Whitelist dei percorsi API consentiti (evita path traversal e endpoint non autorizzati)
+// Whitelist of permitted API paths (prevents path traversal and unauthorized endpoints)
 const OK =
   /^\/(activitylist-service|activity-service|download-service|metrics-service|hrv-service|usersummary-service|sleep-service|wellness-service|biometric-service|userprofile-service|fitnessage-service)\/[A-Za-z0-9\/_\-.]*$/;
 
-// Cache in memoria dei token Garmin per utente: Map<uid, { t: token, e: timestampScadenza }>
+// In-memory cache of Garmin tokens per user: Map<uid, { t: token, e: timestampScadenza }>
 const cache = new Map();
 
-// Recupera o genera (e mette in cache per 20 ore) il Bearer token tramite Personal API Key
+// Retrieves or generates (and caches for 20 hours) the Bearer token using a Personal API Key
 async function tok(uid, key, force) {
   const c = cache.get(uid);
   if (c && !force && c.e > Date.now()) return c.t;
@@ -33,12 +33,12 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).send('method not allowed');
 
   try {
-    // Verifica presenza delle variabili d'ambiente necessarie
+    // Check for the presence of the necessary environment variables
     const SB = process.env.SUPABASE_URL,
       SR = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!SB || !SR) return res.status(500).send('missing Vercel environment variables');
 
-    // Valida il JWT dell'utente chiamante tramite Supabase Auth
+    // Validate the calling user's JWT via Supabase Auth
     const jwt = (req.headers.authorization || '').replace(/^Bearer /, '');
     const u = await fetch(SB + '/auth/v1/user', {
       headers: {
@@ -49,13 +49,13 @@ module.exports = async (req, res) => {
     if (!u.ok) return res.status(401).send('not authenticated');
     const user = await u.json();
 
-    // Valida il percorso richiesto nel body
+    // Validate the path requested in the body
     const { path, query, binary } = req.body || {};
     if (typeof path !== 'string' || path.includes('..') || !OK.test(path)) {
       return res.status(400).send('path not allowed');
     }
 
-    // Recupera la chiave API Garmin cifrata/salvata per l'utente tramite RPC Supabase
+    // Retrieve the encrypted/saved Garmin API key for the user via Supabase RPC
     const k = await fetch(SB + '/rest/v1/rpc/get_garmin_key', {
       method: 'POST',
       headers: {
@@ -67,7 +67,7 @@ module.exports = async (req, res) => {
     const key = k.ok ? await k.json() : null;
     if (!key) return res.status(412).send('Garmin not connected (' + k.status + ')');
 
-    // Costruisce la query string e inoltra la richiesta a Garmin (con retry forzando il token su 401)
+    // Constructs the query string and forwards the request to Garmin (with a retry triggered by a 401 token error)
     const qs = query ? '?' + new URLSearchParams(Object.entries(query).map(([a, b]) => [a, String(b)])) : '';
     const go = async (f) =>
       fetch(BASE + path + qs, {
@@ -80,7 +80,7 @@ module.exports = async (req, res) => {
     let r = await go(false);
     if (r.status === 401) r = await go(true);
 
-    // Imposta l'header Content-Type appropriato e restituisce il payload binario/testuale
+    // Sets the appropriate Content-Type header and returns the binary/textual payload
     res
       .status(r.status)
       .setHeader(

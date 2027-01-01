@@ -1,9 +1,9 @@
-// Chiamate al proxy /api/garmin
+// Call at proxy /api/garmin
 import { sb } from '../core/supabase.js';
 import { JSZip } from '../core/vendor.js';
 import { $ } from '../utils/dom.js';
 
-// Chiama l'endpoint proxy /api/garmin autenticandosi con il token JWT di Supabase
+// Call the endpoint proxy /api/garmin making authentication with the token JWT on Supabase
 export async function gcall(path, query, binary) {
   const {
     data: { session }
@@ -22,7 +22,7 @@ export async function gcall(path, query, binary) {
   return t ? JSON.parse(t) : [];
 }
 
-// Scarica il file .FIT originale di un'attività Garmin (decomprimendo se incapsulato in ZIP)
+// Download the file .FIT original of a Garmin activity (by decompressing it if it is encapsulated in a ZIP file)
 export async function getFit(id) {
   let fit = await gcall('/download-service/files/activity/' + id, null, true);
   try {

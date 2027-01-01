@@ -1,4 +1,4 @@
-// Sincronizzazione attività
+// Activity synchronization
 import { t } from '../i18n/index.js';
 import { render } from '../core/router.js';
 import { S } from '../core/state.js';
@@ -14,7 +14,7 @@ import { syncDaily } from './sync-daily.js';
 import { isoDay } from '../utils/dates.js';
 import { $ } from '../utils/dom.js';
 
-// Scarica e salva le nuove corse da Garmin a partire dalla data "since"
+// Download and save new activities from Garmin, starting from the "since" date.
 async function syncActivities(since) {
   const known = new Set(S.acts.map((a) => a.garmin_activity_id));
   const {
@@ -40,7 +40,7 @@ async function syncActivities(since) {
         stop = true;
         break;
       }
-      if (!/running/.test(String(it.activityType?.typeKey || ''))) {
+      if (!/running|virtual_run|ultra_run|indoor_track/.test(String(it.activityType?.typeKey || ''))) {
         skip++;
         continue;
       }
@@ -73,7 +73,7 @@ async function syncActivities(since) {
   return t('Runs: {ok} new, {skip} not runs, {err} errors', { ok, skip, err });
 }
 
-// Coordina la sincronizzazione incrementale o dello storico completo con Garmin
+// Coordinates incremental or full historical synchronization with Garmin
 async function runSync0(full) {
   if (!S.cats.length) await seedCats();
   if ($('#gl')) $('#gl').textContent = t('Syncing…') + '\n';
@@ -98,7 +98,7 @@ async function runSync0(full) {
   }
 }
 
-// Sincronizzazione automatica all'avvio se collegato e non sincronizzato nelle ultime 3 ore
+// Automatic synchronization at startup if connected and not synchronized within the last 3 hours
 export async function autoSync() {
   const { data: c } = await sb.from('user_garmin_connections').select('status,last_sync_at').maybeSingle();
   if (c?.status !== 'Collegato') return;
@@ -107,7 +107,7 @@ export async function autoSync() {
   render();
 }
 
-// Lock globale (window._sy) per evitare esecuzioni concorrenti di sync o rianalisi
+// Global lock (window._sy) to prevent concurrent execution of sync or re-analysis processes
 const busy = () => {
   if (window._sy) {
     const e = $('#gl');
@@ -136,7 +136,7 @@ export async function reanalyze() {
   }
 }
 
-// Rianalizza lap e metriche delle sole corse non ancora marcate come "Verificato"
+// Re-analyze the laps and metrics for only those runs not yet marked as "Verified"
 async function reanalyze0() {
   const {
     data: { user }
