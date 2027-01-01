@@ -50,8 +50,8 @@ export default {
     'Average HR in recoveries (bpm)': 'FC media nei recuperi (bpm)',
     'Average daily stress level estimated by Garmin (0–100) from heart rate variability. Lower is better. High values for several days may indicate poor recovery.':
       'Livello medio di stress del giorno stimato da Garmin (0–100) dalla variabilità cardiaca. Più basso è meglio. Valori alti per più giorni possono indicare poco recupero.',
-    'Average pace of work segments only, without warm-up, recoveries and cool-down. Within a category, a lower (faster) pace over time is progress, but it only counts if HR at reference pace does not rise.':
-      'Passo medio dei soli tratti di lavoro, senza riscaldamento, recuperi e defaticamento. Nella stessa categoria, un passo più basso (più veloce) nel tempo è un miglioramento, ma conta davvero solo se la FC al passo di riferimento non sale.',
+    'Average pace of work segments only (without warm-up, recoveries and cool-down). Within a category, a lower (faster) pace over time is progress, but it only counts if HR at reference pace does not rise.':
+      'Passo medio dei soli tratti di lavoro (senza riscaldamento, recuperi e defaticamento). Nella stessa categoria, un passo più basso (più veloce) nel tempo è un miglioramento, ma conta davvero solo se la FC al passo di riferimento non sale.',
     'Average stress': 'Stress medio',
     'Beats per minute at rest. A downward trend indicates good fitness and recovery. A rise of several beats over several days may indicate fatigue, illness or stress.':
       'Battiti al minuto a riposo. Una tendenza al ribasso indica buona forma e recupero. Un aumento di diversi battiti per più giorni può indicare fatica, malattia o stress.',
@@ -119,8 +119,8 @@ export default {
     'First 2 laps warm-up, last one cool-down': 'Primi 2 lap riscaldamento e ultimo defaticamento',
     Fitness: 'Fitness',
     'Full history': 'Storico completo',
-    'Garmin Connect (web) → Settings → Account → Personal API Token → Create key. Paste it here: it is encrypted on the server and never shown again.':
-      'Garmin Connect (web) → Impostazioni → Account → Personal API Token → Crea chiave. Incollala qui: viene cifrata sul server e non è più visibile.',
+    'How to get your personal API key': 'Come ottenre la pua chiave API personale',
+    'When the key expires, just create a new one and enter it here.': 'Quando la chiave scade, creane una nuova e inseriscila qui.',
     'Garmin connection': 'Collegamento Garmin',
     'Garmin estimate of maximal aerobic capacity. A rise over time means fitness is improving. It changes slowly: look at weeks, not single days.':
       'Stima di Garmin della capacità aerobica massima. Se sale nel tempo la forma migliora. Cambia lentamente: guarda le settimane, non i singoli giorni.',
@@ -141,8 +141,7 @@ export default {
     'Heart rate variability': 'Variabilità cardiaca',
     'Heart rate variability during the night (ms). Stable or rising values indicate good recovery; long drops below your norm suggest fatigue or stress. Everyone has their own values: the trend matters.':
       'Variabilità della frequenza cardiaca durante la notte (ms). Valori stabili o in crescita indicano buon recupero; cali prolungati rispetto alla tua norma segnalano fatica o stress. Ognuno ha i propri valori: conta la tendenza.',
-    'How km are divided between workout types. With the 80/20 approach, about 80% of km should be easy and 20% hard.':
-      'Come si dividono i km tra i tipi di allenamento. Con l’approccio 80/20, circa l’80% dei km dovrebbe essere facile e il 20% intenso.',
+    'How km are divided between workout types.': 'Come si dividono i km tra i tipi di allenamento.',
     Improving: 'Miglioramento',
     'Intensity time': 'Attività intensa',
     'Invalid date range.': 'Intervallo di date non valido.',
@@ -203,8 +202,8 @@ export default {
     'Official time (gun time)': 'Tempo ufficiale (dallo sparo)',
     'Oldest to newest': 'Dalla più vecchia alla più recente',
     'Operation already running, please wait…': 'Operazione già in corso, attendi…',
-    'Optional splits: enter the km marked by the race (e.g. 10.5) and the official time, without subtracting anything.':
-      'Intertempi facoltativi: scrivi i km indicati dalla gara (es. 10,5) e il tempo ufficiale, senza sottrarre nulla.',
+    'Optional splits: enter the km marked by the race (e.g. 10.5) and the official time, at that time, the difference between official time and actual time will be removed for the purpose of record estimation.':
+      'Intertempi facoltativi: scrivi i km indicati dalla gara (es. 10,5) e il tempo ufficiale, a quel tempo, verrà tolta la differenza tra tempo ufficale e tempo reale per la stima dei record.',
     Outings: 'Uscite',
     'Overnight HRV': 'HRV notturna',
     'Overnight HRV (ms)': 'HRV notturna (ms)',
@@ -220,7 +219,7 @@ export default {
     Periods: 'Periodi',
     'Permanently deletes your account and all data. Export a copy first. To continue, enter your password and type DELETE.':
       'Cancella per sempre account e tutti i dati. Esporta prima una copia. Per procedere inserisci la password e scrivi ELIMINA.',
-    'Personal records': 'Record personali',
+    'Races personal records': 'Record personali in gara',
     'Pick a category to compare pace, HR, EF, stride and cadence on similar runs: mixing different types makes no sense.':
       'Scegli una categoria per confrontare passo, FC, EF, falcata e cadenza su corse omogenee: mescolando tipi diversi il confronto non ha senso.',
     Position: 'Posizione',
@@ -247,7 +246,7 @@ export default {
     'Running time': 'Ore di corsa',
     Runs: 'Corse',
     'Runs in this block': 'Corse della preparazione',
-    'Runs per week': 'Corse a settimana',
+    'Average number of runs per week': 'Media corse a settimana',
     'Runs: {ok} new, {skip} not runs, {err} errors': 'Corse: {ok} nuove, {skip} non-corsa, {err} errori',
     'Save and verify': 'Salva e verifica',
     'Save key': 'Salva chiave',
@@ -263,7 +262,7 @@ export default {
       'Qualità del sonno stimata da Garmin (0–100). Guarda la tendenza più che la singola notte.',
     'Sleep score': 'Punteggio sonno',
     'Sleep time': 'Ore di sonno',
-    'Sleep, last 7 nights': 'Sonno, 7 notti',
+    'Sleep, last 7 nights': 'Sonno, ultime 7 notti',
     'Speed (m/min) divided by average HR: how much speed you produce per beat. A rise over time means better aerobic efficiency. Compare runs of the same category: heat and fatigue lower it.':
       'Velocità (m/min) divisa per la FC media: quanta velocità produci per ogni battito. Se sale nel tempo sei più efficiente (miglioramento aerobico). Confronta corse della stessa categoria: caldo e stanchezza lo abbassano.',
     'Split at km': 'Intertempo ai km',
@@ -322,7 +321,7 @@ export default {
     'Two periods compared.': 'Due periodi a confronto.',
     'Type DELETE': 'Scrivi ELIMINA',
     Uncategorised: 'Senza categoria',
-    'Untick runs you did just for fun.': 'Togli la spunta alle corse fatte solo per svago.',
+    'Uncheck the runs that are not part of the training preparation.': 'Togli la spunta alle corse che non appartengono alla preparazione.',
     'Usual relationship': 'Relazione abituale',
     'VO2 max': 'VO2 max',
     'Volume +{up}% over the previous 3 weeks: do not increase it further.':
