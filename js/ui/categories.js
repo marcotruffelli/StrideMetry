@@ -1,9 +1,9 @@
-// Selettori ed etichette delle categorie
+// Category selectors and labels
 import { t, dbText } from '../i18n/index.js';
 import { S } from '../core/state.js';
 import { esc } from '../utils/dom.js';
 
-// Selettori a cascata per macrocategoria e sottocategoria
+// Cascading selectors for macro-category and sub-category
 export const catPick = () => {
   const c = S.cats.find((x) => x.id === S.cat);
   const mid = c ? c.parent_id || c.id : '';
@@ -24,13 +24,13 @@ export const catPick = () => {
   }`;
 };
 
-// Restituisce l'etichetta completa di una categoria (eventualmente preceduta dal genitore)
+// Returns the full label of a category (optionally preceded by its parent)
 export const catLabel = (c) => {
   const p = S.cats.find((x) => x.id === c.parent_id);
   return p ? `${dbText(p.name)} · ${dbText(c.name)}` : dbText(c.name);
 };
 
-// Genera le <option> e <optgroup> per la scelta di una categoria
+// Generate the <option> and <optgroup> elements for selecting a category
 export const catOptions = (sel, all) => {
   const o = (c, l) =>
     `<option value="${c.id}" ${sel === c.id ? 'selected' : ''}>${esc(l || dbText(c.name))}</option>`;

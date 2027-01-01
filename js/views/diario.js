@@ -1,4 +1,4 @@
-// Voce Diario
+// Diary
 import { t, dbText, weekdayNames, monthInitials, locale } from '../i18n/index.js';
 import { S } from '../core/state.js';
 import { chart } from '../ui/chart.js';

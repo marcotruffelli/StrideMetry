@@ -1,4 +1,4 @@
-// Modale di revisione di una corsa
+// Race review modal
 import { t, dbText, runTitle } from '../../i18n/index.js';
 import { app } from '../../core/app.js';
 import { S } from '../../core/state.js';
@@ -9,7 +9,7 @@ import { $, esc } from '../../utils/dom.js';
 import { fmtNum, fmtPace } from '../../utils/format.js';
 import { detail } from './fit-chart.js';
 
-// Etichette dei ruoli assegnabili ai singoli lap e helper di formattazione
+// Role labels assignable to individual laps, and formatting helpers
 const ROLES = {
   warmup: t('Warm-up'),
   work: t('Work'),
@@ -18,7 +18,7 @@ const ROLES = {
   excluded: t('Excluded')
 };
 
-// Modale di dettaglio e revisione dei singoli lap di una corsa
+// Modal window for viewing and reviewing individual laps of a run
 export async function openRun(id) {
   const a = S.acts.find((x) => x.id === id);
   const { data: L } = await sb.from('activity_laps').select('*').eq('activity_id', id).order('lap_index');

@@ -1,4 +1,4 @@
-// Shell, navigazione ed eventi globali
+// Shell, navigation, and global events
 import { t } from '../i18n/index.js';
 import { app } from './app.js';
 import { S } from './state.js';
@@ -34,7 +34,7 @@ const ICONS = {
   set: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 4v6M8 14v6'
 };
 
-// Monta la shell applicativa una sola volta, associa gli event listener e aggiorna la vista attiva
+// Mount the application shell once, attach the event listeners, and update the active view.
 export function render() {
   if (!$('#view')) {
     $('#app').innerHTML = `<main><h1 id="h"></h1><div id="view"></div></main><nav>${Object.entries(TITLES)

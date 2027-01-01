@@ -1,5 +1,5 @@
-// Regole di allenamento
-// Facili: Easy run e Lungo senza variazioni. Tutte le altre categorie sono intense.
+// Training rules
+// Easy: Easy run and long run without variations. All other categories are intense.
 export function isHard(cats, id) {
   const c = cats.find((x) => x.id === id);
   if (!c) return false;

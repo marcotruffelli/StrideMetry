@@ -1,7 +1,7 @@
-// Stato globale
+// Global state
 import { isoDay } from '../utils/dates.js';
 
-// Stato globale dell'applicazione e registro delle istanze Chart.js
+// Global application state and Chart.js instance registry
 export const S = {
   tab: 'dash',
   cat: '',

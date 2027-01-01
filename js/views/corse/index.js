@@ -1,4 +1,4 @@
-// Voce Corse
+// Runs section
 import { t, dbText, runTitle } from '../../i18n/index.js';
 import { S } from '../../core/state.js';
 import { acwr, runsIn } from '../../data/queries.js';
@@ -16,14 +16,14 @@ import { fmtDuration, fmtNum, fmtPace } from '../../utils/format.js';
 import { trend } from '../../utils/stats.js';
 import { loadConfig } from './load-chart.js';
 
-// Riga riassuntiva di una singola corsa
+// Summary row for a single trip
 const runRow = (a) => {
   const c = S.cats.find((c) => c.id === a.category_id);
   const m = a.clean_metrics;
   return `<div class="run" data-id="${a.id}"><div class="d"><b>${esc(runTitle(a.title))}</b><br><small>${longDate(a.date)} · ${fmtNum(a.total_distance_m / 1000)} km · ${fmtPace(m?.pace)}/km ${t('net')} · ${t('HR')} ${fmtNum(m?.hr, 0)}${a.subtype_tag ? ' · ' + esc(a.subtype_tag) : ''}</small></div><span class="pill" style="${c ? 'border-color:' + c.color_hex : ''}">${esc(c ? catLabel(c) : '—')}</span><span class="pill ${a.review_status === 'Verificato' ? 'ok' : 'rev'}">${dbText(a.review_status)}</span></div>`;
 };
 
-// Vista principale: KPI, volumi, ripartizione 80/20, andamenti e scatter passo/FC
+// Main view: KPIs, volumes, 80/20 breakdown, trends, and step/FC scatter plots
 function dash() {
   const per = S.per;
   const r = range(per, S.off, S.from, S.to);
@@ -109,7 +109,7 @@ function dash() {
     )
   );
 
-  // Grafico a dispersione ${t('Pace vs HR')} con retta di riferimento e confronto prime/recenti uscite
+  // Scatter plot of ${t('Pace vs HR')} with a reference line, comparing earlier and recent workouts
   let hp = { html: '', draw: () => {} };
   const mh = models.hr;
   const Q = R.filter((a) => a.clean_metrics?.pace && a.clean_metrics.hr).map((a) => ({

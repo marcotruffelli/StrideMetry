@@ -1,11 +1,11 @@
-// Ruolo dei lap e tipo di allenamento
+// Role of laps and type of training
 import { S } from '../core/state.js';
 import { cvar, med } from '../utils/stats.js';
 
 function classify0(L) {
   if (!L.length) return L;
 
-  // Se il file ha step strutturati da allenamento, mappa direttamente l'intensità
+  // If the file contains structured training steps, map the intensity directly.
   if (L.some((l) => l.step != null)) {
     const M = {
       warmup: 'warmup',
@@ -23,7 +23,7 @@ function classify0(L) {
 
   const P = (l) => l.avg_pace_sec_km || 999;
 
-  // Euristica per lap marcati manualmente
+  // Heuristic for manually marked LAPs
   if (L.some((l) => l.trigger === 'manual') && L.length >= 3) {
     const mid = L.slice(1, -1);
     const mp = med(mid.map(P));
@@ -45,7 +45,7 @@ function classify0(L) {
     return L;
   }
 
-  // Fallback per lap automatici/non strutturati
+  // Fallback for automated/unstructured laps
   const mp = med(
     L.slice(2, -1)
       .map(P)
@@ -58,7 +58,7 @@ function classify0(L) {
   return L;
 }
 
-// Rifinisce riscaldamento iniziale e defaticamento finale sulle corse non strutturate
+// Refines the initial warm-up and final cool-down for unstructured runs
 export function classify(L) {
   const structured = L.some((l) => l.step != null);
   classify0(L);
@@ -72,7 +72,7 @@ export function classify(L) {
   return L;
 }
 
-// Classifica automaticamente la tipologia di allenamento (ripetute, lungo, progressivo, lento)
+// Automatically classifies the type of workout (intervals, long run, progressive run, easy run)
 export function detectType(L) {
   const W = L.filter((l) => l.user_role === 'work');
   const RS = L.filter((l) => l.user_role === 'rest');
@@ -125,7 +125,7 @@ export function detectType(L) {
   return { macro: 'Lento' };
 }
 
-// Mappa tipologia rilevata sull'ID della categoria configurata dall'utente
+// Map the detected type to the user-configured category ID
 const ALIAS = {
   lento: ['easy run', 'lento'],
   ripetute: ['ripetute'],

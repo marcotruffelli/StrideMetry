@@ -1,4 +1,4 @@
-// Punto di ingresso
+// Entrance point
 import { render } from './core/router.js';
 import { sb } from './core/supabase.js';
 import { load } from './data/load.js';
@@ -8,7 +8,7 @@ import { login } from './views/login.js';
 
 applyTheme();
 
-// Reagisce ai cambi di autenticazione caricando i dati o mostrando il login
+// Responds to authentication changes by loading data or displaying the login screen
 sb.auth.onAuthStateChange(async (_, s) => {
   if (s) {
     await load();

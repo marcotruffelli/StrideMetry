@@ -1,4 +1,4 @@
-// Modale nuova/modifica gara
+// New/edit race modal
 import { t } from '../../i18n/index.js';
 import { app } from '../../core/app.js';
 import { sb } from '../../core/supabase.js';

@@ -1,6 +1,4 @@
-// Metriche pulite sui lap di lavoro
-
-// Calcola le metriche "pulite" sui soli lap di lavoro (passo, EF, falcata, deriva, recupero FC)
+// Calculate "clean" metrics based solely on work laps (pace, EF, stride, drift, HR recovery)
 export function metrics(L) {
   const W = L.filter((l) => l.user_role === 'work' && l.duration_s > 0);
   if (!W.length) return null;

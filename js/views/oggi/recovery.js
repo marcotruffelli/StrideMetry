@@ -1,4 +1,4 @@
-// Riquadri di recupero, carico e settimana
+// Recovery, load, and week blocks
 import { t, weekday } from '../../i18n/index.js';
 import { ago, shortDate } from '../../utils/dates.js';
 import { fix, fmtDuration, fmtShortDuration } from '../../utils/format.js';
@@ -9,7 +9,7 @@ const weekDays = () => {
   return Array.from({ length: 7 }, (_, i) => ago(n - i));
 };
 
-// Carico di Banister semplificato: durata per intensità cardiaca
+// Simplified Banister load: duration by heart-rate intensity
 function trainingLoad(S) {
   const max = Math.max(160, ...S.daily.map((d) => d.daily_max_hr).filter((v) => v < 220));
   const rest = S.daily.filter((d) => d.resting_hr).at(-1)?.resting_hr || 55;
@@ -32,7 +32,6 @@ function trainingLoad(S) {
 }
 
 export function oggi(S, chart) {
-  // Lo stress di oggi è ancora parziale
   const series = (k) =>
     S.daily.filter((d) => d[k] != null && d.date >= ago(35) && (k !== 'stress_avg' || d.date < ago(0)));
   let score = 70;

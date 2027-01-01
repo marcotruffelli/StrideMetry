@@ -1,4 +1,4 @@
-// Voce Gare
+// Races section
 import { t, runTitle } from '../../i18n/index.js';
 import { app } from '../../core/app.js';
 import { S } from '../../core/state.js';
@@ -11,7 +11,7 @@ import { fmtClock, fmtNum } from '../../utils/format.js';
 import { openRaceForm } from './form.js';
 import { advice, predict, stats } from './preparazione.js';
 
-// Sezione Gare: storico, preparazione, riscontri e confronto
+// History, preparation, results, and comparison
 const D = [
   [5000, '5 km'],
   [10000, '10 km'],
@@ -34,7 +34,7 @@ export function races() {
   const s = next?.prep_start ? stats(S, next) : null;
   const pred = next ? predict(S, next) : null;
   const pb = {};
-  // Record solo sulle distanze ufficiali: risultato finale o intertempo
+  // Records for official distances only: final result or split time
   R.forEach((r) => {
     const delay = r.gun_time_s && r.result_time_s ? r.gun_time_s - r.result_time_s : 0;
     OFFICIAL.forEach((d) => {

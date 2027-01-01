@@ -1,8 +1,8 @@
-// Statistiche di base
+// Basic stats
 import { t } from '../i18n/index.js';
 import { fmtNum } from './format.js';
 
-// Mediana e coefficiente di variazione per analisi euristica di lap e andature
+// Median and coefficient of variation for heuristic analysis of laps and paces
 export const med = (a) => {
   const s = [...a].sort((x, y) => x - y);
   return s[Math.floor(s.length / 2)];
@@ -13,7 +13,7 @@ export const cvar = (a) => {
   return m ? Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length) / m : 0;
 };
 
-// Regressione lineare sui valori non nulli per tracciare la linea di tendenza e la variazione %
+// Linear regression on non-null values ​​to plot the trend line and the % change
 export function trend(v) {
   const p = v.map((y, i) => [i, y]).filter((q) => q[1] != null);
   if (p.length < 2) return null;
@@ -37,7 +37,7 @@ export function trend(v) {
   };
 }
 
-// Restituisce etichetta e classe CSS del giudizio in base alla direzione desiderata (better: 1, -1, 0)
+// Returns the label and CSS class for the assessment, based on the desired direction (better: 1, -1, 0)
 export const verdict = (pct, better) =>
   Math.abs(pct) < 1
     ? [t('Stable'), 'mid']

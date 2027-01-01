@@ -1,9 +1,9 @@
-// Parsing dei file FIT
+// Parsing FIT files
 import { Decoder, Stream } from '../core/vendor.js';
 import { classify } from '../domain/classify.js';
 import { isoDay } from '../utils/dates.js';
 
-// Decodifica un file .FIT e restituisce la corsa strutturata se è di tipo "running"
+// Decodes a .FIT file and returns the structured workout if it is of the "running" type
 export async function parseFit(buf, gid) {
   const s = Stream.fromArrayBuffer(buf);
   const d = new Decoder(s);
@@ -13,7 +13,7 @@ export async function parseFit(buf, gid) {
   const ses = (m.sessionMesgs || [])[0];
   if (!ses || String(ses.sport).toLowerCase() !== 'running') return null;
 
-  // Normalizza ed ordina i lap cronologicamente
+  // Normalize and sort the laps chronologically
   const laps = (m.lapMesgs || []).map((l, i) => {
     const dist = l.totalDistance || 0;
     const dur = l.totalTimerTime || l.totalElapsedTime || 0;

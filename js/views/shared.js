@@ -1,4 +1,4 @@
-// Elementi comuni a Oggi, Diario e dettaglio
+// Elements common to Today, Diary, and Detail
 import { fix } from '../utils/format.js';
 
 export const head = (t) => {

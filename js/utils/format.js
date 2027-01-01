@@ -1,4 +1,4 @@
-// Formattazione di numeri, passo e tempi
+// Formatting of numbers, pace, and timing
 
 export const fmtNum = (v, d = 1) => (v == null || isNaN(v) ? '–' : (+v).toFixed(d));
 
@@ -10,7 +10,7 @@ export const fmtPace = (s) => {
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 };
 
-// Ore decimali in ore e minuti: 9.3 -> "9h 18m"; compatto: "9h18"
+// Decimal hours to hours and minutes: 9.3 -> "9h 18m"; compact: "9h18"
 export const fmtDuration = (hours, compact = false) => {
   if (hours == null || !isFinite(hours)) return '–';
   const t = Math.round(Math.abs(hours) * 60);

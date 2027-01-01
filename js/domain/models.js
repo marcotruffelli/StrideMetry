@@ -1,9 +1,9 @@
-// Normalizzazione al passo di riferimento
+// Normalization to the reference pace
 import { S } from '../core/state.js';
 import { catOk } from '../data/queries.js';
 import { med } from '../utils/stats.js';
 
-// Modelli di regressione lineare (velocità vs FC / falcata / cadenza) per normalizzare al passo di riferimento
+// Linear regression models (speed vs. heart rate / stride length / cadence) for normalization to a reference pace
 let MODELS = {};
 
 export function buildModels(cat) {
@@ -30,7 +30,7 @@ export function buildModels(cat) {
   return out;
 }
 
-// Recupera il valore di una metrica (anche corretta al passo di riferimento se suffissata con "_adj")
+// Retrieves the value of a metric (optionally adjusted to the reference step if suffixed with "_adj")
 export const metricValue = (a, k) => {
   const c = a.clean_metrics;
   if (!c) return null;

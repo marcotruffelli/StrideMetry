@@ -1,4 +1,4 @@
-// Date e periodi
+// Dates and periods
 import { locale } from '../i18n/index.js';
 export const isoDay = (x) =>
   `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
@@ -17,7 +17,7 @@ export const longDate = (d) => format(d, { day: '2-digit', month: '2-digit', yea
 
 export const diffDays = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 
-// Chiave di raggruppamento temporale (anno, mese o inizio settimana di lunedì) ed etichetta
+// Temporal grouping key (year, month, or week starting on Monday) and label
 export const periodKey = (d, g) => {
   if (g === 'year') return d.slice(0, 4);
   if (g === 'month') return d.slice(0, 7);
@@ -26,7 +26,7 @@ export const periodKey = (d, g) => {
   return isoDay(x);
 };
 
-// Calcola l'intervallo { a, b } per periodi predefiniti o date personalizzate
+// Calculate the interval { a, b } for predefined periods or custom dates
 export function range(per, off, from, to) {
   const N = { d7: 7, d30: 30, d365: 365 }[per];
   if (!N) return { a: from, b: to };

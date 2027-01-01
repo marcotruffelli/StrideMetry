@@ -1,4 +1,4 @@
-// Selettore del periodo e stato sincronizzazione
+// Period selector and synchronization status
 import { t, locale } from '../i18n/index.js';
 import { S } from '../core/state.js';
 import { rlabel } from '../utils/dates.js';

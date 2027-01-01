@@ -1,4 +1,4 @@
-// Ponte verso il router (evita dipendenze circolari)
+// Bridge to the router (avoids circular dependencies)
 export const app = {
   render: () => {}
 };

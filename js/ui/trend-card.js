@@ -1,10 +1,10 @@
-// Card con grafico e tendenza
+// Card with chart and trend
 import { t } from '../i18n/index.js';
 import { AC, chart } from './chart.js';
 import { hbtn } from './help.js';
 import { arrow, trend, verdict } from '../utils/stats.js';
 
-// Costruisce una card con sintesi della tendenza e funzione di disegno del grafico lineare
+// Creates a card with a summary of the trend and a line chart drawing feature
 export function tcard(id, title, labels, vals, better, fm, rev, hk, ma) {
   const tr = trend(vals);
   const m7 = vals.map((_, i) => {

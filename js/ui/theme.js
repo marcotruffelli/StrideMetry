@@ -1,4 +1,4 @@
-// Tema chiaro, scuro, automatico
+// Light, dark, auto
 export function applyTheme(t) {
   try {
     if (t) localStorage.setItem('theme', t);

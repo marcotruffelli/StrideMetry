@@ -1,4 +1,4 @@
-// Confronto tra due periodi
+// Comparison between two periods
 import { t } from '../../i18n/index.js';
 import { S } from '../../core/state.js';
 import { runsIn } from '../../data/queries.js';
@@ -12,7 +12,7 @@ import { $ } from '../../utils/dom.js';
 import { fmtDuration, fmtNum, fmtPace } from '../../utils/format.js';
 import { arrow, verdict } from '../../utils/stats.js';
 
-// Vista confronto tra due intervalli temporali (A vs B)
+// Comparison view between two time intervals (A vs B)
 export function presetCmp(k) {
   S.ca = range(k, 0);
   S.cb = range(k, -1);

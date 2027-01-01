@@ -1,4 +1,4 @@
-// Grafico, parziali e zone dal file FIT
+// Graph, splits, and zones from the FIT file
 import { t } from '../../i18n/index.js';
 import { S } from '../../core/state.js';
 import { Decoder, Stream } from '../../core/vendor.js';
@@ -9,7 +9,7 @@ import { bars } from '../shared.js';
 
 const cache = new Map();
 
-// Grafico FC, passo e quota, parziali e zone: letti dal file FIT, mai salvati
+// Heart rate, pace, and elevation graphs, splits, and zones: read from the FIT file, never saved
 export async function detail(a) {
   const el = document.querySelector('#det');
   if (!/^\d{6,12}$/.test(a.garmin_activity_id)) {

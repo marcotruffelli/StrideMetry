@@ -1,4 +1,4 @@
-// Voce Oggi: parametri giornalieri
+// Today’s Entry: daily parameters
 import { t } from '../../i18n/index.js';
 import { S } from '../../core/state.js';
 import { dailyIn } from '../../data/queries.js';
@@ -10,7 +10,7 @@ import { isoDay, range, shortDate } from '../../utils/dates.js';
 import { $ } from '../../utils/dom.js';
 import { oggi } from './recovery.js';
 
-// Vista parametri fisiologici giornalieri (sonno/HRV/stress/Body Battery/attività)
+// View daily physiological metrics (sleep/HRV/stress/Body Battery/activity)
 export function phys() {
   const today = oggi(S, chart);
   const per = S.per;
@@ -25,7 +25,6 @@ export function phys() {
   }
 
   const cs = PH.map((m, i) => {
-    // Valori che si accumulano durante il giorno: oggi è incompleto
     const partial = ['stress_avg', 'calories', 'intensity_min'].includes(m[0]);
     const D = dailyIn(r, m[0]).filter((d) => !partial || d.date < isoDay(new Date()));
     return tcard(

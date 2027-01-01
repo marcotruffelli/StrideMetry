@@ -1,8 +1,8 @@
-// Elenco delle metriche mostrate
+// List of metrics displayed
 import { t } from '../i18n/index.js';
 import { fmtDuration, fmtNum, fmtPace } from '../utils/format.js';
 
-// Definizioni delle metriche di corsa e dei parametri fisiologici principali
+// Definitions of running metrics and key physiological parameters
 export const MET = [
   ['pace', t('Net pace'), -1, fmtPace],
   ['ef', t('Efficiency Factor'), 1, (v) => fmtNum(v, 2)],
@@ -20,7 +20,7 @@ const PHY = [
   ['hrv_ms', t('Overnight HRV (ms)'), 1, (v) => fmtNum(v, 0)]
 ];
 
-// Elenco completo dei parametri fisiologici giornalieri Garmin
+// Complete list of daily Garmin physiological metrics
 export const PH = [
   ...PHY,
   ['stress_avg', t('Average stress'), -1, (v) => fmtNum(v, 0)],

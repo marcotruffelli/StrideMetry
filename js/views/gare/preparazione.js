@@ -1,4 +1,4 @@
-// Statistiche e consigli di preparazione
+// Statistics and preparation tips
 import { t } from '../../i18n/index.js';
 import { isHard } from '../../domain/training.js';
 import { ago, diffDays } from '../../utils/dates.js';
@@ -16,7 +16,7 @@ export function stats(S, r) {
   const end = ago(0) < r.date ? ago(0) : r.date;
   const weeks = Math.max(1, diffDays(r.prep_start, end) / 7);
   const n = Math.ceil(diffDays(r.prep_start, r.date) / 7);
-  // Settimane contate a ritroso dal giorno di gara
+  // Weeks counted down from race day
   const wk = Array.from({ length: n }, (_, i) =>
     km(runs.filter((a) => Math.floor((diffDays(a.date, r.date) - 1) / 7) === i))
   );
@@ -36,7 +36,7 @@ export function stats(S, r) {
   };
 }
 
-// Formula di Riegel dal risultato recente con distanza più vicina
+// Riegel's formula based on a recent result over a similar distance
 export function predict(S, r) {
   const best = S.races
     .filter((x) => x.result_time_s && diffDays(x.date, ago(0)) <= 365)

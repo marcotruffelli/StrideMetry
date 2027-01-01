@@ -1,4 +1,4 @@
-// Sincronizzazione dati giornalieri
+// Daily data synchronization
 import { t } from '../i18n/index.js';
 import { S } from '../core/state.js';
 import { sb } from '../core/supabase.js';
@@ -11,7 +11,7 @@ const pick = (o, re) => {
   }
 };
 
-// Scarica i parametri fisiologici giornalieri a blocchi di 28 giorni e li salva in daily_metrics
+// Downloads daily physiological parameters in 28-day blocks and saves them to daily_metrics
 export async function syncDaily(from) {
   const {
     data: { user }

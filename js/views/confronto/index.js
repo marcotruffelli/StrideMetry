@@ -1,4 +1,4 @@
-// Voce Confronto: Periodi o Corse
+// Comparison Item: Periods or Runs
 import { S } from '../../core/state.js';
 import { runCompare } from './corse.js';
 import { modeToggle } from './mode-toggle.js';

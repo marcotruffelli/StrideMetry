@@ -1,20 +1,20 @@
-// Categorie predefinite
+// Default categories
 import { S } from '../core/state.js';
 import { sb } from '../core/supabase.js';
 import { load } from '../data/load.js';
 
-// Categorie predefinite e funzione di popolamento iniziale
+// Default categories and initial population function
 const DEF = [
   ['Easy run', '#4C9BE8', []],
-  ['Lungo', '#2F5BEA', ['Lungo costante', 'Lungo con variazioni']],
-  ['Progressivo', '#16A37F', []],
+  ['Long run', '#2F5BEA', ['Steady long run', 'Long run with surges']],
+  ['Progression run', '#16A37F', []],
   [
-    'Ripetute',
+    'Intervals',
     '#E8452C',
-    ['100 m', '200 m', '400 m', '800 m', '1 km', '2 km', '3 km', '4 minuti', 'Passo falcato']
+    ['100 m', '200 m', '400 m', '800 m', '1 km', '2 km', '3 km', '4 minutes', 'Stride pace']
   ],
-  ['Gara/Test distanza', '#111827', []],
-  ['Fondo medio', '#1FD2FF', []],
+  ['Race/Distance test', '#111827', []],
+  ['Steady-state run', '#1FD2FF', []],
   ['Threshold', '#B34700', []]
 ];
 

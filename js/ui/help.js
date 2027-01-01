@@ -1,8 +1,7 @@
-// Spiegazioni delle metriche
+// Explanations of the metrics
 import { t } from '../i18n/index.js';
 import { $ } from '../utils/dom.js';
 
-// Testi esplicativi consultabili tramite pulsante "?"
 const HELP = {
   vol: [
     t('Km in period'),
@@ -132,7 +131,7 @@ const HELP = {
 export const hbtn = (k) =>
   HELP[k] ? `<button class="q" data-help="${k}" aria-label="${t('Explanation')}">?</button>` : '';
 
-// Mostra la modale con la spiegazione della metrica richiesta
+// Display the modal with the explanation of the requested metric
 export function showHelp(k) {
   const h = HELP[k];
   if (!h) return;

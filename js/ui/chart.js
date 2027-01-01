@@ -3,7 +3,7 @@ import { Chart } from '../core/vendor.js';
 
 const charts = {};
 
-// Crea o ricrea un grafico Chart.js sincronizzando il colore del testo con il tema
+// Create or recreate a Chart.js chart, synchronizing the text color with the theme
 export function chart(id, cfg) {
   charts[id]?.destroy();
   const el = document.getElementById(id);

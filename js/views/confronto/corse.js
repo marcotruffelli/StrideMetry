@@ -1,4 +1,4 @@
-// Confronto tra N corse della stessa categoria
+// Comparison between N runs of the same category
 import { t, runTitle } from '../../i18n/index.js';
 import { S } from '../../core/state.js';
 import { sb } from '../../core/supabase.js';
@@ -20,7 +20,7 @@ export async function runCompare() {
   const tags = [...new Set(all.map((a) => a.subtype_tag).filter(Boolean))].sort();
   if (!tags.includes(S.rtag)) S.rtag = '';
   const list = all.filter((a) => !S.rtag || a.subtype_tag === S.rtag);
-  // Alla prima apertura seleziona le ultime tre
+  // When you first open it, select the last three
   const key = S.rcat + S.rtag;
   if (S.rkey !== key) {
     S.rkey = key;
@@ -67,7 +67,7 @@ ${
       V.querySelector('.scroll').scrollTop = top;
     };
   });
-  // Il selettore Periodi / Corse viene reinserito dopo ogni ridisegno
+  // The Periods / Runs selector is re-inserted after every redraw
   modeToggle();
   if (sel.length < 2) return;
 

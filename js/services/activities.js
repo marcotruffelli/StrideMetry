@@ -1,9 +1,9 @@
-// Salvataggio delle corse
+// Saving runs
 import { sb } from '../core/supabase.js';
 import { catFor, detectType } from '../domain/classify.js';
 import { metrics } from '../domain/metrics.js';
 
-// Salva o aggiorna attività e relativi lap su Supabase
+// Save or update activities and their associated laps on Supabase
 export async function saveRun(r, uid) {
   const { data: ex } = await sb
     .from('activities')
